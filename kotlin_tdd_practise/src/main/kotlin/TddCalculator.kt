@@ -4,7 +4,8 @@ object TddCalculator {
             return 0
         }
 
-        // Additional implementation will go here in future steps
-        return -1
+        val numbers = input.split(",")
+            .map { it.toInt() }
+        return numbers.sum()
     }
 }
