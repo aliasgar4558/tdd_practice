@@ -27,4 +27,10 @@ class TddCalculatorTest {
         val result = TddCalculator.add("1,,5")
         assertTrue { result == 6 }
     }
+
+    @Test
+    fun `When slash_n is given, shall consider as valid separator`() {
+        val result = TddCalculator.add("1\n4,5")
+        assertTrue { result == 10 }
+    }
 }
