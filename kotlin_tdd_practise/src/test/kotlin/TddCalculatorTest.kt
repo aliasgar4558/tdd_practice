@@ -39,4 +39,10 @@ class TddCalculatorTest {
         val result = TddCalculator.add("1\n4,5")
         assertTrue { result == 10 }
     }
+
+    @Test
+    fun `When custom delimiter is provided, shall consider that as valid`() {
+        val result = TddCalculator.add("//;1;5")
+        assertTrue { result == 6 }
+    }
 }
