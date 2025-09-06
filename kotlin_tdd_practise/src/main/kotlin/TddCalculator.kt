@@ -38,6 +38,7 @@ object TddCalculator {
             .split(effectiveDelimiter)
             .filter { it.isNotEmpty() }
             .map { it.toInt() }
+            // Considering only values till 1000 mark.
             .filter { it <= 1000 }
 
         val negativeNumbers = numbers.filter { it < 0 }
