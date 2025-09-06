@@ -4,7 +4,9 @@ object TddCalculator {
             return 0
         }
 
-        val numbers = input.split(",")
+        val validDelimiters = Regex("[,\n]")
+        val numbers = input
+            .split(validDelimiters)
             .filter { it.isNotEmpty() }
             .map { it.toInt() }
         return numbers.sum()

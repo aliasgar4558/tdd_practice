@@ -30,6 +30,12 @@ class TddCalculatorTest {
 
     @Test
     fun `When slash_n is given, shall consider as valid separator`() {
+        val result = TddCalculator.add("1\n4\n5")
+        assertTrue { result == 10 }
+    }
+
+    @Test
+    fun `When combination of valid comma & slash_n given, shall consider as valid`() {
         val result = TddCalculator.add("1\n4,5")
         assertTrue { result == 10 }
     }
