@@ -85,4 +85,10 @@ class TddCalculatorTest {
         }
         assertEquals("negative numbers not allowed -1,-5,-3", exception.message)
     }
+
+    @Test
+    fun `Value more than 1000 shall be ignored`() {
+        val result = TddCalculator.add("1,1000,4")
+        assertTrue { result == 5 }
+    }
 }
