@@ -61,4 +61,12 @@ class TddCalculatorTest {
         }
         assertEquals("negative numbers not allowed -1", exception.message)
     }
+
+    @Test
+    fun `When multiple negative number is passed, it shall throw exception with comma separated negative numbers`() {
+        val exception = assertThrows<IllegalArgumentException> {
+            TddCalculator.add("-1,-5,-3,5")
+        }
+        assertEquals("negative numbers not allowed -1,-5,-3", exception.message)
+    }
 }
