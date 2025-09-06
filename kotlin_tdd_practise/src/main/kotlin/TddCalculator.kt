@@ -1,4 +1,4 @@
-class TddCalculator {
+object TddCalculator {
     fun add(input: String): Int {
         if (input.isEmpty()) {
             return 0
