@@ -13,8 +13,18 @@ class TddCalculatorTest {
     fun `single number returns its value`() {
         val intInput = 1
         val result = TddCalculator.add("$intInput")
-        assertTrue {
-            result == intInput
-        }
+        assertTrue { result == intInput }
+    }
+
+    @Test
+    fun `when multiple valid numbers given, shall add all & return sum`() {
+        val result = TddCalculator.add("1,4,5")
+        assertTrue { result == 10 }
+    }
+
+    @Test
+    fun `Empty strings are ignored in the process & shall not be considered`() {
+        val result = TddCalculator.add("1,,5")
+        assertTrue { result == 6 }
     }
 }

@@ -5,6 +5,7 @@ object TddCalculator {
         }
 
         val numbers = input.split(",")
+            .filter { it.isNotEmpty() }
             .map { it.toInt() }
         return numbers.sum()
     }
