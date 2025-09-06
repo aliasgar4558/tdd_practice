@@ -38,6 +38,7 @@ object TddCalculator {
             .split(effectiveDelimiter)
             .filter { it.isNotEmpty() }
             .map { it.toInt() }
+            .filter { it <= 1000 }
 
         val negativeNumbers = numbers.filter { it < 0 }
         if (negativeNumbers.isNotEmpty()) {

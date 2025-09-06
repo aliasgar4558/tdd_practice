@@ -87,8 +87,14 @@ class TddCalculatorTest {
     }
 
     @Test
-    fun `Value more than 1000 shall be ignored`() {
+    fun `Value till 1000, shall be considered as valid`() {
         val result = TddCalculator.add("1,1000,4")
+        assertTrue { result == 1005 }
+    }
+
+    @Test
+    fun `Value more than 1000 shall be ignored`() {
+        val result = TddCalculator.add("1,1001,4")
         assertTrue { result == 5 }
     }
 }
