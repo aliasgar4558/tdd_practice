@@ -1,4 +1,6 @@
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class TddCalculatorTest {
@@ -50,5 +52,13 @@ class TddCalculatorTest {
     fun `When custom delimiter is provided along with static delimiters, it shall be considered valid`() {
         val result = TddCalculator.add("//?\n1?4,5\n10")
         assertTrue { result == 20 }
+    }
+
+    @Test
+    fun `When negative number is passed, it shall throw exception`() {
+        val exception = assertThrows<IllegalArgumentException> {
+            TddCalculator.add("-1")
+        }
+        assertEquals("negative numbers not allowed -1", exception.message)
     }
 }
