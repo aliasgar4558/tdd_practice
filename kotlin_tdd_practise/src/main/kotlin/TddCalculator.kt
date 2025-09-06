@@ -19,18 +19,16 @@ object TddCalculator {
             return 0
         }
 
-        var effectiveInput: String
+        var effectiveInput: String = input
         // Default delimiter: comma or newline
         var effectiveDelimiter = Regex("[,\n]")
-        if (input.startsWith("//")) {
+        if (effectiveInput.startsWith("//")) {
             // If we have custom delimiter, we shall handle that.
-            val parts = input.split("\n", limit = 2)
+            val parts = effectiveInput.split("\n", limit = 2)
             effectiveInput = parts[1]
             val customDelimiter = parts[0].removePrefix("//")
             // Add custom delimiter to the regex.
             effectiveDelimiter = Regex("[,\n$customDelimiter]")
-        } else {
-            effectiveInput = input
         }
 
         // Split input into numbers, filter out empty strings, and convert to Int list.
