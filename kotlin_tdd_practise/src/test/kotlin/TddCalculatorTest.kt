@@ -42,7 +42,13 @@ class TddCalculatorTest {
 
     @Test
     fun `When custom delimiter is provided, shall consider that as valid`() {
-        val result = TddCalculator.add("//;1;5")
+        val result = TddCalculator.add("//;\n1;5")
         assertTrue { result == 6 }
+    }
+
+    @Test
+    fun `When custom delimiter is provided along with static delimiters, it shall be considered valid`() {
+        val result = TddCalculator.add("//?\n1?4,5\n10")
+        assertTrue { result == 20 }
     }
 }
